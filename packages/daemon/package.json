@@ -51,8 +51,8 @@
     "test:coverage": "vitest run --coverage",
     "typecheck": "tsc --noEmit && tsc --project tsconfig.scripts.json",
     "build:runtime": "node runtime-artifact.mjs",
-    "test:runtime-artifact": "node --test runtime-artifact.node-test.mjs",
-    "test:runtime-native": "node --test runtime-native.node-test.mjs"
+    "test:runtime-artifact": "node scripts/run-clean-node-test.mjs runtime-artifact.node-test.mjs",
+    "test:runtime-native": "node scripts/run-clean-node-test.mjs runtime-native.node-test.mjs"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.5.4",

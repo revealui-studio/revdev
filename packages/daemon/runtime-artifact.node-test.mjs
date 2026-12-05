@@ -21,6 +21,7 @@ import {
   namedImports,
   produceRuntimeArtifact,
 } from './runtime-artifact.mjs';
+import { AMBIENT_NATIVE_BUILD_OVERRIDE, cleanEnv } from './scripts/run-clean-node-test.mjs';
 
 const broker = '/reviewed/broker.py';
 // No production deploy/package installation. Real tiny files and Node resolver; cross-owner broker intake is modeled.
@@ -635,4 +636,28 @@ test('native profile accepts only reviewed Linux x64 Node 26.14.0 ABI 147', () =
       () => assertNativeRuntime({ ...reviewed, ...delta }),
       /unreviewed native Node ABI/,
     );
+});
+
+test('clean test wrapper strips exactly the keys the producer guard refuses', () => {
+  const source = readFileSync(new URL('./runtime-artifact.mjs', import.meta.url), 'utf8');
+  const start = source.indexOf('require(!/^(NODE_OPTIONS');
+  const end = source.indexOf('.test(', start);
+  assert.ok(start >= 0 && end > start, 'guard pattern not found');
+  const guard = source.slice(start + 'require(!'.length, end);
+  assert.equal(AMBIENT_NATIVE_BUILD_OVERRIDE.toString(), guard);
+  const dirty = {
+    PATH: '/usr/bin',
+    HOME: '/home/x',
+    npm_config_node_gyp: '/tmp/evil',
+    NPM_CONFIG_NODE_GYP: '/tmp/evil',
+    npm_config_user_agent: 'pnpm/12',
+    npm_package_config_node_gyp_foo: 'x',
+    NODE_OPTIONS: '--require /tmp/x',
+    CC: 'evil',
+  };
+  assert.deepEqual(cleanEnv(dirty), {
+    PATH: '/usr/bin',
+    HOME: '/home/x',
+    npm_config_user_agent: 'pnpm/12',
+  });
 });
