@@ -125,9 +125,9 @@ return {name,path};})));`;
 export function assertNativeRuntime(runtime = process) {
   require(runtime.platform === 'linux' &&
     runtime.arch === 'x64' &&
-    runtime.version === 'v26.13.1' &&
+    runtime.version === 'v26.14.0' &&
     runtime.versions.modules ===
-      '147', 'unreviewed native Node ABI: requires Linux x64 Node 26.13.1 ABI 147');
+      '147', 'unreviewed native Node ABI: requires Linux x64 Node 26.14.0 ABI 147');
 }
 
 // PNPM owns the declared graph; Node only confirms its edges without loading targets.

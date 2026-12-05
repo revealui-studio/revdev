@@ -167,7 +167,7 @@ package's README). Call them only when the daemon socket is reachable.
 
 `pnpm --filter @revdev/daemon build:runtime --output NEW_DIRECTORY BROKER_SOURCE
 ENGINE_SHA256 NODE_SHA256 PNPM_EXECUTABLE PNPM_SHA256` builds a candidate with
-the reviewed Linux x64 Node 26.13.1 / ABI147 profile. First run the normal frozen
+the reviewed Linux x64 Node 26.14.0 / ABI147 profile. First run the normal frozen
 workspace install and build the protocol and daemon. The bundler emits its
 metafile so the producer can bind source inputs and named external imports.
 The AI runtime is a direct pinned production dependency, including its computed
