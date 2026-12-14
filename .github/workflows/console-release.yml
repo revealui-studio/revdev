@@ -16,7 +16,54 @@ permissions:
   contents: write
 
 jobs:
+  # Release gate, first job. Refuses any ref that is not a console-v* tag on a
+  # commit main already contains. A tag push runs the workflow file from the
+  # tagged commit, so this job alone cannot stop an edited copy. The real
+  # controls are owner settings: the release environment (deployment tags
+  # studio-v* and console-v* only, required reviewer, signing secrets as
+  # environment secrets) and a tag ruleset on those two patterns. Uses the
+  # API only; checks out nothing.
+  verify-tag-on-main:
+    name: Verify tag commit is on main
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Refuse a ref that is not a console-v* tag on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          REF: ${{ github.ref }}
+          SHA: ${{ github.sha }}
+          TAG_PREFIX: refs/tags/console-v
+        run: |
+          set -euo pipefail
+          case "$REF" in
+            "$TAG_PREFIX"*) ;;
+            *)
+              echo "::error::release runs only from a console-v* tag; got ${REF}"
+              exit 1
+              ;;
+          esac
+          # compare main...SHA: ahead_by 0 (status identical or behind) means
+          # every commit reachable from SHA is already in main. Any API error
+          # stops the job (set -e), so the release fails closed.
+          read -r status ahead < <(gh api "repos/${REPO}/compare/main...${SHA}" --jq '"\(.status) \(.ahead_by)"')
+          if [ "${ahead:-x}" != "0" ]; then
+            echo "::error::tag commit ${SHA} is not on main (status ${status:-unknown}, ahead_by ${ahead:-unknown})"
+            exit 1
+          fi
+          case "$status" in
+            identical|behind) echo "tag commit ${SHA} is on main (status ${status})" ;;
+            *)
+              echo "::error::unexpected compare status ${status} for ${SHA}"
+              exit 1
+              ;;
+          esac
+
   build:
+    needs: verify-tag-on-main
     strategy:
       fail-fast: false
       matrix:
@@ -59,9 +106,12 @@ jobs:
           GOOS: ${{ matrix.goos }}
           GOARCH: ${{ matrix.goarch }}
           CGO_ENABLED: "0"
+          # Through env, never straight into the script (tag names may hold
+          # shell characters).
+          VERSION: ${{ github.ref_name }}
         run: |
           cd apps/console
-          go build -trimpath -ldflags="-s -w -X main.version=${{ github.ref_name }}" -o ../../${{ env.BINARY }} .
+          go build -trimpath -ldflags="-s -w -X main.version=${VERSION}" -o "../../${BINARY}" .
 
       - name: Generate checksum
         shell: bash
@@ -82,6 +132,9 @@ jobs:
 
   release:
     needs: build
+    # Publishes the release: waits for the release environment's protection
+    # rules (owner setting).
+    environment: release
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
