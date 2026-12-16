@@ -89,7 +89,7 @@ mod config {
             let error = ConfigState::load_at(&path)
                 .err()
                 .expect("Dangling leaf must refuse state");
-            assert!(error.contains("Cannot read existing Studio configuration entry"));
+            assert!(error.contains("Cannot read existing RevDev configuration entry"));
             assert!(fs::symlink_metadata(&path)
                 .unwrap()
                 .file_type()

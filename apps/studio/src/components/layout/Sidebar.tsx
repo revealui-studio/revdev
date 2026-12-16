@@ -105,7 +105,7 @@ export default function Sidebar({ currentPage, onNavigate }: SidebarProps) {
         <RevealUIMark className="size-8 shrink-0 text-fg" title="RevealUI" />
         <span className="text-sm font-semibold">RevDev</span>
       </div>
-      <nav className="flex-1 space-y-1 overflow-y-auto px-2 py-3" aria-label="Studio">
+      <nav className="flex-1 space-y-1 overflow-y-auto px-2 py-3" aria-label="RevDev">
         {NAV_GROUPS.map((group) => {
           const isOpen = effectiveOpen[group.id];
           return (

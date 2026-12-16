@@ -128,7 +128,7 @@ describe('Dashboard', () => {
     expect(screen.getByText('WSL')).toBeInTheDocument();
   });
 
-  it('renders Studio Drive service card', () => {
+  it('renders RevDev Drive service card', () => {
     renderWithStatusContext({
       system: {
         wsl_running: true,
@@ -149,7 +149,7 @@ describe('Dashboard', () => {
       error: null,
       refresh: mockRefresh,
     });
-    expect(screen.getByText('Studio Drive')).toBeInTheDocument();
+    expect(screen.getByText('RevDev Drive')).toBeInTheDocument();
   });
 
   it('renders Systemd service card', () => {

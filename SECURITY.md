@@ -18,7 +18,7 @@ We release patches for security vulnerabilities. Currently supported versions:
 
 ## Reporting a Vulnerability
 
-We take the security of RevDev (Studio, Console, and the harness daemon) seriously. If you discover a security vulnerability, please follow these steps:
+We take the security of RevDev (desktop app, Console, and the harness daemon) seriously. If you discover a security vulnerability, please follow these steps:
 
 ### Where to Report
 
@@ -65,10 +65,10 @@ We support safe harbor for security researchers who:
 
 When using RevDev, we recommend:
 
-1. **Keep secrets in a vault**: Studio talks to `revvault-core`. Do not commit keys, tokens, or license material, and do not treat environment variables as the source of truth.
+1. **Keep secrets in a vault**: The RevDev desktop app talks to `revvault-core`. Do not commit keys, tokens, or license material, and do not treat environment variables as the source of truth.
 2. **Keep dependencies updated**: Run `pnpm update` for the JS workspace and `cargo update` in `apps/studio/src-tauri` (and `go get -u` in `apps/console`) on a regular cadence.
-3. **Prefer official binaries**: Install Studio and Console from GitHub Releases for this repository. Treat unsigned or ad-hoc local builds as development-preview.
-4. **Sanitize untrusted terminal output**: Studio uses `@revealui/security` (`sanitizeTerminalLine`) on terminal lines. Do not bypass that path when adding UI that renders agent or PTY output.
+3. **Prefer official binaries**: Install the RevDev desktop app and Console from GitHub Releases for this repository. Treat unsigned or ad-hoc local builds as development-preview.
+4. **Sanitize untrusted terminal output**: The RevDev desktop app uses `@revealui/security` (`sanitizeTerminalLine`) on terminal lines. Do not bypass that path when adding UI that renders agent or PTY output.
 
 ## Questions
 

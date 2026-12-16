@@ -222,7 +222,7 @@ export default function ApprovalQueue({ sessions, connected, onChanged }: Approv
           Session mode override
         </div>
         <p className="mb-2 text-[10px] text-fg-subtle">
-          Operator-only. Cannot set Studio&apos;s own mode. Clears to daemon default when empty.
+          Operator-only. Cannot set RevDev&apos;s own mode. Clears to daemon default when empty.
         </p>
         <div className="flex flex-wrap items-center gap-2">
           <Select

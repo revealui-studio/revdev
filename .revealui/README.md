@@ -10,14 +10,14 @@ Native developer experience for RevealUI. One product, two interfaces.
 
 | App | Stack | Purpose |
 |-----|-------|---------|
-| Studio | Tauri 2 + React 19 | Desktop AI editor + agent coordination dashboard |
+| RevDev desktop app | Tauri 2 + React 19 | Desktop AI editor + agent coordination dashboard |
 | Console | Go (Bubble Tea) | SSH payment + licensing TUI (tiers, checkout, license, email/OTP) + agent-terminal proxy |
 
 ## Architecture
 
 ```
 RevDev
-├── apps/studio/          # Tauri desktop app (Studio UI)
+├── apps/studio/          # Tauri desktop app (RevDev UI)
 ├── apps/console/         # Go TUI (RevDev Console — SSH ops cockpit)
 ├── packages/bridge/      # Thin adapter layer between daemon + apps
 ├── packages/daemon/      # Harness daemon (agent coordination, PTY, tools)
@@ -41,7 +41,7 @@ RevDev **consumes** RevealUI packages — it does not contain them:
 - `@revealui/harnesses` — AI harness adapters (npm dependency, Pro)
 - RevealUI API — HTTP/WebSocket (Console talks directly to API)
 
-The harness daemon is the brain; Studio is its UI. Console is a separate SSH surface talking to the RevealUI API, not the daemon.
+The harness daemon is the brain; the RevDev desktop app is its UI. Console is a separate SSH surface talking to the RevealUI API, not the daemon.
 
 ## Git Identity
 Follow [the maintained fleet Git rule](content/rules/git.md) for author and
@@ -49,7 +49,7 @@ signing identity. Keep the default in the global Git configuration; do not add
 per-repository identity overrides.
 
 ## Stack
-- **Studio**: Rust (Tauri 2 backend) + TypeScript/React 19 (frontend)
+- **RevDev desktop app**: Rust (Tauri 2 backend) + TypeScript/React 19 (frontend)
 - **Console**: Go 1.23+ (Bubble Tea TUI framework)
 - **Daemon**: TypeScript (Node.js, extracted from @revealui/harnesses)
 - **Protocol**: TypeScript (JSON-RPC 2.0 type definitions)
@@ -57,10 +57,10 @@ per-repository identity overrides.
 ## Commands
 
 ```bash
-# Studio
-pnpm --filter studio tauri:dev    # Start Studio in dev mode
+# RevDev desktop app
+pnpm --filter studio tauri:dev    # Start the RevDev desktop app in dev mode
 pnpm --filter studio tauri build  # Build desktop binary
-pnpm typecheck:studio             # Typecheck Studio frontend
+pnpm typecheck:studio             # Typecheck the RevDev frontend
 
 # Console (no root go.mod; module lives under apps/console/ per CI ci.yml:78-79)
 cd apps/console && go run .                    # Run Console

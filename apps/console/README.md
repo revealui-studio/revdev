@@ -4,7 +4,7 @@
 
 SSH-delivered TUI for RevealUI account management and licensing. Runs anywhere
 there's SSH (phone, borrowed laptop, server) and is explicitly **not** for
-editing code (that's Studio's job).
+editing code (that's the RevDev desktop app's job).
 
 The TUI walks users through: browsing subscription tiers, initiating checkout
 (Stripe-hosted URL + QR code), entering a license key, and linking/verifying an

@@ -39,7 +39,7 @@ describe('useDevBox', () => {
     expect(mountDevbox).toHaveBeenCalledOnce();
     expect(result.current.operating).toBe(false);
     expect(result.current.error).toBeNull();
-    expect(result.current.log).toContain('Mounting Studio drive...');
+    expect(result.current.log).toContain('Mounting RevDev drive...');
     expect(result.current.log).toContain('Mounted at /mnt/wsl-dev');
   });
 
@@ -81,7 +81,7 @@ describe('useDevBox', () => {
     expect(unmountDevbox).toHaveBeenCalledOnce();
     expect(result.current.operating).toBe(false);
     expect(result.current.error).toBeNull();
-    expect(result.current.log).toContain('Unmounting Studio drive...');
+    expect(result.current.log).toContain('Unmounting RevDev drive...');
     expect(result.current.log).toContain('Unmounted');
   });
 

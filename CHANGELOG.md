@@ -17,6 +17,14 @@ Dates are ISO 8601 (UTC).
 
 ### Changed
 
+- **Desktop app named RevDev everywhere.** Remaining "Studio" and
+  "RevealUI Studio" labels for the desktop app now say RevDev: in-app
+  messages, tray drive items, README, user docs, the releases page
+  description, and the release workflow titles. The download table lists
+  the `RevDev_*` bundle names that `productName` produces. Bundle
+  identifier `dev.revealui.studio`, updater endpoints, the `studio-v*`
+  tags, the `studio-latest` feed and saved config and data directory names
+  are unchanged, so existing installs keep updating.
 - **GAP-262 agent-key GC.** Classification uses PID liveness instead of
   `agent_sessions.started_at`. Quarantine and delete stay disabled; the
   sweep does not remove agent keys. `harness.health` reports `agentKeyGc`.

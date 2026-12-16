@@ -508,7 +508,7 @@ pub async fn daemon_setup(app: tauri::AppHandle) -> Result<String, String> {
     if !pout.status.success() {
         return Err(format!(
             "Relay installed, but provisioning the client trust anchor failed (needs sudo). \
-             The daemon will reject Studio's key until \
+             The daemon will reject RevDev's key until \
              /etc/revdev/trusted-client-fingerprint contains this entry. Run inside \
              WSL, then re-run setup:\n\n  \
              echo '{agent_id}:{fp}' | sudo tee /etc/revdev/trusted-client-fingerprint\n\nsudo error: {}",

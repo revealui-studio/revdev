@@ -21,23 +21,23 @@ Additional:
 
 ## Installation
 
-### 1. Download Studio
+### 1. Download RevDev
 
 Download the latest release for your platform from [GitHub Releases](https://github.com/revealui-studio/revdev/releases):
 
 | Platform | File |
 |----------|------|
-| macOS (Apple Silicon) | `RevealUI-Studio_x.x.x_aarch64.dmg` |
-| macOS (Intel) | `RevealUI-Studio_x.x.x_x64.dmg` |
-| Linux (Debian/Ubuntu) | `RevealUI-Studio_x.x.x_amd64.deb` |
-| Linux (AppImage) | `RevealUI-Studio_x.x.x_amd64.AppImage` |
-| Windows | `RevealUI-Studio_x.x.x_x64-setup.exe` |
+| macOS (Apple Silicon) | `RevDev_x.x.x_aarch64.dmg` |
+| macOS (Intel) | `RevDev_x.x.x_x64.dmg` |
+| Linux (Debian/Ubuntu) | `RevDev_x.x.x_amd64.deb` |
+| Linux (AppImage) | `RevDev_x.x.x_amd64.AppImage` |
+| Windows | `RevDev_x.x.x_x64-setup.exe` |
 
 > **macOS note:** the macOS `.dmg` builds are currently unsigned / ad-hoc, so Gatekeeper blocks the first launch. **Right-click the app → Open** (or approve it under `System Settings → Privacy & Security → Open Anyway`) once; subsequent launches work normally. Signed/notarized macOS builds are planned. In-app auto-update is not live yet — grab new versions from the Releases page manually for now.
 
 ### 2. Install the Harness Daemon
 
-The daemon is the coordination brain — Studio connects to it for all agent operations.
+The daemon is the coordination brain; RevDev connects to it for all agent operations.
 
 ```bash
 # Clone the repo
@@ -76,12 +76,12 @@ echo '{"jsonrpc":"2.0","id":1,"method":"ping","params":{}}' | \
 # Expected: {"jsonrpc":"2.0","id":1,"result":{"pong":true,...}}
 ```
 
-### 4. Launch Studio
+### 4. Launch RevDev
 
 Open the downloaded app. On first launch:
-- Studio connects to the daemon automatically via Unix socket
+- RevDev connects to the daemon automatically via Unix socket
 - The status indicator in the sidebar shows green when connected
-- If the daemon isn't running, Studio shows "Disconnected" and retries with backoff
+- If the daemon isn't running, RevDev shows "Disconnected" and retries with backoff
 
 ---
 
@@ -96,7 +96,7 @@ To unlock Pro features (agent spawning, inference, merge pipeline, memory, coord
 
 1. Purchase a license at [revealui.com/pro](https://revealui.com/pro)
 2. You'll receive a license key starting with `eyJ` — an Ed25519-signed JWT (RFC 7519, `alg: EdDSA`), a three-part `<header>.<payload>.<signature>` token.
-3. **Studio (default):** sign in to Studio with the same account. Studio fetches the key, writes `~/.local/share/revealui/license.jwt` (mode `0600`, plus a `.managed` marker), and restarts the daemon. On Windows, that file lives **inside WSL** and Studio installs `~/.config/systemd/user/revdev-daemon.service.d/studio-license.conf` (it does **not** overwrite an operator `license-file.conf`). Closing Studio does **not** revoke a running daemon. Signing out of Studio also leaves the managed file in place.
+3. **RevDev (default):** sign in to RevDev with the same account. RevDev fetches the key, writes `~/.local/share/revealui/license.jwt` (mode `0600`, plus a `.managed` marker), and restarts the daemon. On Windows, that file lives **inside WSL** and RevDev installs `~/.config/systemd/user/revdev-daemon.service.d/studio-license.conf` (it does **not** overwrite an operator `license-file.conf`). Closing RevDev does **not** revoke a running daemon. Signing out of RevDev also leaves the managed file in place.
 4. **Headless / copy (still supported):** set the same key yourself:
 
 ```bash
@@ -104,15 +104,15 @@ To unlock Pro features (agent spawning, inference, merge pipeline, memory, coord
 export REVEALUI_LICENSE_KEY="eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJ0aWVyIjoicHJvIiwuLi59.<signature>"
 ```
 
-An inline `REVEALUI_LICENSE_KEY` always wins over Studio's file.
+An inline `REVEALUI_LICENSE_KEY` always wins over RevDev's file.
 
-**Stolen device:** revoke the Studio device and rotate its license through the authenticated hosted licensing service. Device revocation stops future downloads. The daemon checks exact hosted registration before every new paid request, so a revoked or replaced token cannot admit new paid work. Already admitted work may finish; cancellation is not implemented.
+**Stolen device:** revoke the RevDev device and rotate its license through the authenticated hosted licensing service. Device revocation stops future downloads. The daemon checks exact hosted registration before every new paid request, so a revoked or replaced token cannot admit new paid work. Already admitted work may finish; cancellation is not implemented.
 
 Paid activation requires a locally valid signature, a registered current token with customer identity and JTI, and reachable hosted authority. Authority outages deny new paid requests. Free operations remain available.
 
 Before paid activation, the daemon loads the ordered current/NEXT Ed25519 trust set from the fixed hosted licensing authority and checks the license against the exact registered signer. If trust or registration is unavailable, paid operations stay denied while free operations remain available.
 
-5. Restart the daemon (only needed for the headless copy path; Studio already restarts it):
+5. Restart the daemon (only needed for the headless copy path; RevDev already restarts it):
 
 ```bash
 systemctl --user restart revdev-daemon
@@ -140,7 +140,7 @@ journalctl --user -u revdev-daemon | grep "running with"
 
 ## First Session
 
-Once Studio is connected to the daemon:
+Once RevDev is connected to the daemon:
 
 1. **Dashboard** — Shows active agent sessions, pending tasks, and file reservations
 2. **Agent Panel** — Spawn and manage AI agents (requires Pro license)
@@ -202,14 +202,14 @@ systemctl --user disable revdev-daemon
 
 ## Auto-Updates
 
-Studio checks for updates automatically on launch. When an update is available:
+RevDev checks for updates automatically on launch. When an update is available:
 - A dialog appears showing the new version and changelog
 - Click "Install" to download and apply
-- Studio restarts with the new version
+- RevDev restarts with the new version
 
 Updates are signed and verified — tampered binaries are rejected.
 
-To check manually: use the "Check for Updates" command in Studio settings.
+To check manually: use the "Check for Updates" command in RevDev settings.
 
 ---
 
@@ -217,4 +217,4 @@ To check manually: use the "Check for Updates" command in Studio settings.
 
 - [Troubleshooting](./TROUBLESHOOTING.md) — Common issues and fixes
 - [API Reference](./API_REFERENCE.md) — All 36 daemon RPC methods
-- [Architecture](../.revealui/README.md) — How Studio, Daemon, and Bridge connect
+- [Architecture](../.revealui/README.md): How RevDev, Daemon, and Bridge connect

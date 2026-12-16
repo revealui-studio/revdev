@@ -7,11 +7,11 @@ All keys are stored in revvault (encrypted at rest).
 
 ## 1. Tauri Updater Signing Key
 
-Signs Studio desktop binaries for auto-update verification.
+Signs RevDev desktop binaries for auto-update verification.
 
 > **STATUS: DONE 2026-06-11.** The keypair exists and is stored in revvault (exact store paths are kept in the internal key index, not this public runbook); the public key is embedded in `apps/studio/src-tauri/tauri.conf.json` → `plugins.updater.pubkey`; the `TAURI_SIGNING_PRIVATE_KEY{,_PASSWORD}` repo secrets are set.
 >
-> **Re-running this section ROTATES the key.** Installed Studio builds verify updates against the embedded public key — a new keypair orphans every existing install until it manually reinstalls. Only rotate on compromise, and treat it as a breaking release event.
+> **Re-running this section ROTATES the key.** Installed RevDev builds verify updates against the embedded public key; a new keypair orphans every existing install until it manually reinstalls. Only rotate on compromise, and treat it as a breaking release event.
 
 ```bash
 # Generate in tmpfs so the private key never lands on persistent disk,
@@ -19,21 +19,21 @@ Signs Studio desktop binaries for auto-update verification.
 D=/dev/shm/h1-tauri && mkdir -m 700 "$D"
 openssl rand -base64 24 > "$D/pw"
 cd ~/revealfleet/revdev/apps/studio
-node_modules/.bin/tauri signer generate -w "$D/revdev-studio.key" --password "$(cat "$D/pw")"
+node_modules/.bin/tauri signer generate -w "$D/revdev.key" --password "$(cat "$D/pw")"
 
 # Vault all three (revvault set reads stdin). Substitute the real revvault
 # paths from the internal key index for the placeholders below.
-revvault set <tauri-signing-private-key path>          < "$D/revdev-studio.key"
+revvault set <tauri-signing-private-key path>          < "$D/revdev.key"
 revvault set <tauri-signing-private-key-password path> < "$D/pw"
-revvault set <tauri-signing-public-key path>           < "$D/revdev-studio.key.pub"
+revvault set <tauri-signing-public-key path>           < "$D/revdev.key.pub"
 
 # Mirror to CI secrets, then shred
-gh secret set TAURI_SIGNING_PRIVATE_KEY          -R revealui-studio/revdev < "$D/revdev-studio.key"
+gh secret set TAURI_SIGNING_PRIVATE_KEY          -R revealui-studio/revdev < "$D/revdev.key"
 gh secret set TAURI_SIGNING_PRIVATE_KEY_PASSWORD -R revealui-studio/revdev < "$D/pw"
-shred -u "$D/pw" "$D/revdev-studio.key" && rm -rf "$D"
+shred -u "$D/pw" "$D/revdev.key" && rm -rf "$D"
 ```
 
-**After**: wire the public key (`revdev-studio.key.pub` content) into `tauri.conf.json` → `plugins.updater.pubkey`.
+**After**: wire the public key (`revdev.key.pub` content) into `tauri.conf.json` → `plugins.updater.pubkey`.
 
 ---
 

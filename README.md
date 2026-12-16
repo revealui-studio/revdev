@@ -4,7 +4,7 @@
 
 | Component | Stack | Purpose |
 |---|---|---|
-| **Studio** | Tauri 2 + React 19 | Desktop AI editor and agent coordination dashboard |
+| **RevDev desktop app** | Tauri 2 + React 19 | Desktop AI editor and agent coordination dashboard |
 | **Console** | Go + Bubble Tea | SSH payment + licensing TUI (tiers, checkout, license, email/OTP) + agent-terminal proxy |
 | **Harness Daemon** | Node.js | Coordinates AI agents, manages PTY sessions, routes tools |
 
@@ -18,7 +18,7 @@ Per the fleet [agnosticism principle](https://github.com/RevealUIStudio/revealui
 
 ```
 ┌──────────┐     ┌──────────┐
-│  Studio  │     │ Console  │
+│  RevDev  │     │ Console  │
 │ (Tauri)  │     │   (Go)   │
 └────┬─────┘     └────┬─────┘
      │   JSON-RPC      │ HTTP/WS
@@ -33,13 +33,13 @@ Per the fleet [agnosticism principle](https://github.com/RevealUIStudio/revealui
   AI coding tool hooks + other agent runtimes
 ```
 
-Studio talks to the daemon; the daemon coordinates agents and tools. Console talks to the RevealUI API directly for payment + licensing — it doesn't need the daemon hop.
+The RevDev desktop app talks to the daemon; the daemon coordinates agents and tools. Console talks to the RevealUI API directly for payment + licensing; it doesn't need the daemon hop.
 
 ## Repository layout
 
 ```
 revdev/
-├── apps/studio/          # Tauri 2 desktop app (Studio UI)
+├── apps/studio/          # Tauri 2 desktop app (RevDev UI)
 ├── apps/console/         # Go TUI (Console — SSH payment/licensing TUI + agent proxy)
 ├── packages/bridge/      # MCP bridge — daemon RPC + fleet kg_* tools (Neon; GAP-349)
 ├── packages/daemon/      # Harness daemon (agent coordination, PTY, tools)
@@ -54,11 +54,11 @@ Naming: apps are unscoped (`"studio"`, `"console"`) because they're deploy targe
 RevDev consumes RevealUI packages — it doesn't contain them:
 
 - `@revealui/contracts` — shared Zod schemas
-- `@revealui/security` — input sanitization (Studio terminal uses `sanitizeTerminalLine`)
+- `@revealui/security`: input sanitization (the RevDev terminal uses `sanitizeTerminalLine`)
 - `@revealui/harnesses` — AI harness adapters (Fair Source)
-- `@revealui/presentation` — Studio shims tokens and components through this. Dogfood Phase 1+2 shipped via [revdev#67](https://github.com/revealui-studio/revdev/pull/67), [#71](https://github.com/revealui-studio/revdev/pull/71), [#73](https://github.com/revealui-studio/revdev/pull/73).
+- `@revealui/presentation`: The RevDev desktop app shims tokens and components through this. Dogfood Phase 1+2 shipped via [revdev#67](https://github.com/revealui-studio/revdev/pull/67), [#71](https://github.com/revealui-studio/revdev/pull/71), [#73](https://github.com/revealui-studio/revdev/pull/73).
 
-The harness daemon is the brain; Studio is its UI. Console is a separate SSH surface talking to the RevealUI API, not the daemon.
+The harness daemon is the brain; the RevDev desktop app is its UI. Console is a separate SSH surface talking to the RevealUI API, not the daemon.
 
 ## Status
 
@@ -66,16 +66,16 @@ Pre-1.0 across the board:
 
 | Component | Status | How to use it today |
 |---|---|---|
-| **Studio** | Buildable, unsigned | Local: `pnpm --filter studio tauri build`. Public GitHub Releases are live — latest `studio-v0.2.12` (2026-08-30; macOS · Linux · Windows). Tag pipeline: `.github/workflows/studio-release.yml`. macOS/Windows OS code-signing is still unsigned/ad-hoc (Tauri updater `.sig` files are not Apple/Microsoft signatures). Dogfooding `@revealui/presentation` Phase 1+2+4 done; Phase 3 residual `orange-*` sweep still open. |
+| **RevDev desktop app** | Buildable, unsigned | Local: `pnpm --filter studio tauri build`. Public GitHub Releases are live: latest `studio-v0.2.12` (2026-08-30; macOS · Linux · Windows). Tag pipeline: `.github/workflows/studio-release.yml`. macOS/Windows OS code-signing is still unsigned/ad-hoc (Tauri updater `.sig` files are not Apple/Microsoft signatures). Dogfooding `@revealui/presentation` Phase 1+2+4 done; Phase 3 residual `orange-*` sweep still open. |
 | **Console** | Buildable | `cd apps/console && go build -o ../../rvui .`. Tag pipeline: `.github/workflows/console-release.yml`. Public tag `console-v0.2.0` (2026-07-17). |
 | **Harness Daemon** | Buildable, not published | Build with `pnpm --filter @revdev/daemon build`. `node packages/daemon/dist/cli.js --detach` returns in <1s; child runs in its own session and PGID. Boot survival via `pnpm --filter @revdev/daemon setup:systemd` (systemd-user unit; requires `loginctl enable-linger` on WSL). |
 
-Integration test coverage is thin on the Studio↔daemon Tauri bridge (`vault.rs`, `spawner.rs`, `harness.rs`). Treat Studio as development-preview quality until those land.
+Integration test coverage is thin on the RevDev desktop↔daemon Tauri bridge (`vault.rs`, `spawner.rs`, `harness.rs`). Treat the RevDev desktop app as development-preview quality until those land.
 
 ## Commands
 
 ```bash
-# Studio
+# RevDev desktop app
 pnpm --filter studio tauri:dev    # dev mode
 pnpm --filter studio tauri build  # build desktop binary
 pnpm typecheck:studio
@@ -100,7 +100,7 @@ The root [`LICENSE`](./LICENSE) is MIT and is the default for this repository. I
 
 | Component | License | Where declared |
 |---|---|---|
-| Studio | LicenseRef-RevealUI-Commercial | `apps/studio/src-tauri/Cargo.toml` |
+| RevDev desktop app | LicenseRef-RevealUI-Commercial | `apps/studio/src-tauri/Cargo.toml` |
 | Console | MIT | root `LICENSE` (no component override) |
 | Harness Daemon | FSL-1.1-MIT (Fair Source, converts to MIT after 2 years) | `packages/daemon/LICENSE` |
 

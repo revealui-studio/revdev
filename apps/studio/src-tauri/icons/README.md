@@ -1,4 +1,4 @@
-# Studio app icons
+# RevDev app icons
 
 `icon-mark.svg` is the tiled Circuit-R (32px and up). `mark-untiled.svg`
 is the flat mark for 16/24 so the Windows taskbar is not a smudge.

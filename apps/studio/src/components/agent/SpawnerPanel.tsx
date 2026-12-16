@@ -408,7 +408,7 @@ function HarnessSpawnForm({ onSpawn, onCancel }: HarnessSpawnFormProps) {
     >
       <p className="mb-2 text-[10px] text-fg-muted">
         Spawns via daemon <code className="text-fg">agent.spawn</code> (signed, confined). Requires
-        a project root the Studio identity can open.
+        a project root the RevDev identity can open.
       </p>
       <div className="mb-2">
         <label

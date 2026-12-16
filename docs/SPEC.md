@@ -9,7 +9,7 @@ staleness-status: FRESH
 # RevDev — Spec
 
 **Last Updated:** 2026-08-19
-**Status:** Pre-1.0 — daemon production-grade for internal use; Studio + Console build clean; public tags `studio-v0.2.11` and `console-v0.2.0` exist
+**Status:** Pre-1.0, daemon production-grade for internal use; RevDev + Console build clean; public tags `studio-v0.2.11` and `console-v0.2.0` exist
 
 > **The single RevDev spec** — surface area, architecture, JSON-RPC contract, license model, identity. [`MASTER_SPEC.md`](./MASTER_SPEC.md) is the stable entry point that references this file. Plan counterpart: [`PLAN.md`](./PLAN.md).
 
@@ -17,7 +17,7 @@ staleness-status: FRESH
 
 ## Mission
 
-Native developer tools for RevealUI. **One product, two interfaces, one daemon.** Studio (Tauri 2) and Console (Go SSH TUI) are different UIs over the same JSON-RPC harness daemon. The daemon coordinates AI agents, manages PTY sessions, and routes tools to the RevealUI API.
+Native developer tools for RevealUI. **One product, two interfaces, one daemon.** RevDev (Tauri 2) and Console (Go SSH TUI) are different UIs over the same JSON-RPC harness daemon. The daemon coordinates AI agents, manages PTY sessions, and routes tools to the RevealUI API.
 
 ---
 
@@ -72,8 +72,8 @@ individual source retrieval, not complete NOTICE coverage.
 |---|---|---|
 | `daemon` | `@revdev/daemon` | JSON-RPC server, PGlite persistence, agent session lifecycle, license validation, agent identity, harness pruning |
 | `protocol` | `@revdev/protocol` | TypeScript types for every RPC method — single source of truth for the contract |
-| `bridge` | `@revdev/bridge` | Tauri-side adapter: serializes RPC calls from Studio's React UI through Tauri IPC to the daemon socket |
-| `theme` | `@revdev/theme` | Shared color + spacing tokens between Studio + Console |
+| `bridge` | `@revdev/bridge` | Tauri-side adapter: serializes RPC calls from RevDev's React UI through Tauri IPC to the daemon socket |
+| `theme` | `@revdev/theme` | Shared color + spacing tokens between RevDev + Console |
 
 ### App boundaries
 
@@ -82,7 +82,7 @@ individual source retrieval, not complete NOTICE coverage.
 | `studio` | Tauri 2 + React 19 | Desktop dashboard — agent health, session viewer, deploy wizard, billing surface, alerts, daemon lifecycle panel |
 | `console` | Go + Bubble Tea | SSH-friendly TUI — same surfaces over a terminal protocol; for production triage |
 
-Studio and Console NEVER talk to each other. Both talk to the daemon over JSON-RPC.
+RevDev and Console NEVER talk to each other. Both talk to the daemon over JSON-RPC.
 
 ---
 
@@ -90,7 +90,7 @@ Studio and Console NEVER talk to each other. Both talk to the daemon over JSON-R
 
 ```
 ┌─────────┐     ┌──────────┐
-│ Studio  │     │ Console  │
+│ RevDev  │     │ Console  │
 │ (Tauri) │     │   (Go)   │
 └────┬────┘     └────┬─────┘
      │   JSON-RPC    │
@@ -109,7 +109,7 @@ Studio and Console NEVER talk to each other. Both talk to the daemon over JSON-R
 
 ### Transport
 
-- **Studio ↔ Daemon**: Tauri IPC on the studio side; daemon-side it's a Unix socket at `~/.local/share/revealui/harness.sock`
+- **RevDev ↔ Daemon**: Tauri IPC on the studio side; daemon-side it's a Unix socket at `~/.local/share/revealui/harness.sock`
 - **Console ↔ Daemon**: direct Unix socket connection
 - **Daemon ↔ RevealUI API**: HTTPS to the public RevealUI deployment or a self-hosted Fleet kit
 - **Cross-machine**: not yet wired — design is settled on a server-mediated path (signed envelopes via the RevealUI server), see [`PLAN.md`](./PLAN.md) §W3. The daemon deliberately hosts no public HTTP listener today.
@@ -228,7 +228,7 @@ License promotion receipts record the declared request and the effective signed 
 
 ---
 
-## Studio surface
+## RevDev surface
 
 Tauri 2 desktop app at `apps/studio/`. UI panels:
 
@@ -241,14 +241,14 @@ Tauri 2 desktop app at `apps/studio/`. UI panels:
 | Alerts | Subscribes to `events.subscribe` for alert-tagged events |
 | Infrastructure / Daemon | `components/infrastructure/{DaemonPanel,InfrastructurePanel}.tsx` — daemon status + lifecycle |
 
-UI primitives: Studio consumes `@revealui/presentation` tokens (dogfood Phase 1); the legacy shadow library under `src/components/ui/` is being shimmed away per [`PLAN.md`](./PLAN.md) §W4. Durable carve-outs: `codemirror`/`@codemirror/*` (editor) and `@xterm/*` (terminal). The studio Vitest suite + typecheck + build gate PRs via `studio-release.yml`.
+UI primitives: RevDev consumes `@revealui/presentation` tokens (dogfood Phase 1); the legacy shadow library under `src/components/ui/` is being shimmed away per [`PLAN.md`](./PLAN.md) §W4. Durable carve-outs: `codemirror`/`@codemirror/*` (editor) and `@xterm/*` (terminal). The studio Vitest suite + typecheck + build gate PRs via `studio-release.yml`.
 
 ---
 
 ### Git diff reads
 
 HEAD, index and working-tree diff reads return an explicit missing-entry result
-for an absent Git version or tracked deletion. Studio maps verified missing
+for an absent Git version or tracked deletion. RevDev maps verified missing
 versions to empty and preserves present content, including zero-byte files.
 Transport, authority, Git, malformed-response and
 size failures propagate to the existing diff error boundary. Immutable blob
@@ -265,10 +265,10 @@ mutation. Native commands validate the workspace and supply the chosen URL to
 both database environment keys used by its maintained scripts. An unmatched
 pnpm database package filter is an error.
 
-This contract covers Studio's confirmed target and child command configuration.
+This contract covers RevDev's confirmed target and child command configuration.
 The downstream RevealUI seed loader currently demotes explicitly supplied
 passwordless URLs before loading dotenv files; repairing that loader is required
-before claiming end-to-end target fidelity for those URLs. Studio must not
+before claiming end-to-end target fidelity for those URLs. RevDev must not
 introduce a separate loader or override to conceal that dependency.
 
 Connection testing passes a password-redacted URI as psql's explicit database
@@ -306,7 +306,7 @@ bytes are written. This does not assert power-loss durability of directory metad
 
 ## Versioning
 
-Pre-1.0 per the fleet versioning convention. Per-package SemVer (`@revdev/daemon`, `@revdev/protocol`, `@revdev/bridge`, `@revdev/theme` independent). Studio + Console app versions tracked separately per Tauri / Go release conventions.
+Pre-1.0 per the fleet versioning convention. Per-package SemVer (`@revdev/daemon`, `@revdev/protocol`, `@revdev/bridge`, `@revdev/theme` independent). RevDev + Console app versions tracked separately per Tauri / Go release conventions.
 
 ---
 
@@ -314,9 +314,9 @@ Pre-1.0 per the fleet versioning convention. Per-package SemVer (`@revdev/daemon
 
 | Other product | Relationship |
 |---|---|
-| **RevealUI** | Daemon talks to the RevealUI API for tool routing; Studio is a UI over the same. RevDev is the dev-tools surface; RevealUI is the runtime. |
+| **RevealUI** | Daemon talks to the RevealUI API for tool routing; RevDev is a UI over the same. RevDev is the dev-tools surface; RevealUI is the runtime. |
 | License authority | Hosted signer owns private key; maintained provisioning must supply trusted public-key lifecycle and registered customer credential |
-| **RevCon** | Studio integrates with RevCon for editor configs |
+| **RevCon** | RevDev integrates with RevCon for editor configs |
 | **RevForge** | Stamped Fleet kits include a per-customer license JWT; RevForge's stamping flow will eventually call `issue-license` (Console-productization scope) |
 | **RevKit / RevSkills** | Independent |
 

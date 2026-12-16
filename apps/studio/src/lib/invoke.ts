@@ -951,7 +951,7 @@ export function formatInvokeError(err: unknown): Error {
     return err;
   }
   const message = extractInvokeMessage(err);
-  return new Error(message ?? 'Studio command failed');
+  return new Error(message ?? 'RevDev command failed');
 }
 
 /** String form for UI catch sites. Never returns `[object Object]`. */
@@ -967,8 +967,8 @@ export function isDaemonUnreachable(message: string): boolean {
     message.startsWith('The agent daemon in WSL') ||
     message.startsWith('The WSL agent relay') ||
     message.startsWith('The WSL agent did not answer') ||
-    message.startsWith('Studio lost the WSL agent relay') ||
-    message.startsWith('Studio could not start the WSL agent relay') ||
+    message.startsWith('RevDev lost the WSL agent relay') ||
+    message.startsWith('RevDev could not start the WSL agent relay') ||
     message.startsWith('RPC timeout')
   );
 }
@@ -979,11 +979,11 @@ export function formatDaemonUnreachable(message: string): string {
   if (message.includes('revdev-relay') || message.includes('No such file or directory')) {
     return 'The WSL agent relay is not installed. Connect Agent to install it.';
   }
-  if (message.startsWith('Relay spawn failed:') || message.startsWith('Studio could not start')) {
-    return 'Studio could not start the WSL agent relay. Connect Agent to try again.';
+  if (message.startsWith('Relay spawn failed:') || message.startsWith('RevDev could not start')) {
+    return 'RevDev could not start the WSL agent relay. Connect Agent to try again.';
   }
-  if (message.startsWith('Relay closed') || message.startsWith('Studio lost the WSL agent relay')) {
-    return 'Studio lost the WSL agent relay. Connect Agent to open it again.';
+  if (message.startsWith('Relay closed') || message.startsWith('RevDev lost the WSL agent relay')) {
+    return 'RevDev lost the WSL agent relay. Connect Agent to open it again.';
   }
   if (message.startsWith('RPC timeout') || message.startsWith('The WSL agent did not answer')) {
     return 'The WSL agent did not answer in time. Connect Agent to try again.';

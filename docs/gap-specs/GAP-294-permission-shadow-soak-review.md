@@ -29,7 +29,7 @@ sessions** of real daemon use after Phase 0+1 landed on the live unit
 **Run earlier only if:**
 
 - You are deliberately dogfooding the approval queue in a throwaway session, or
-- Studio approval UI (GAP-294 Phase 2) has already shipped and you want `auto`.
+- RevDev approval UI (GAP-294 Phase 2) has already shipped and you want `auto`.
 
 **Run later if:**
 
@@ -69,7 +69,7 @@ already wired, or a one-off admin RPC once registered.
 | **Stay shadow** | Classifications noisy or traffic thin; leave default; re-review +7d |
 | **Try auto (preferred dogfood)** | Critical-only friction; set `REVDEV_PERMISSION_MODE=auto` for 1–2 sessions |
 | **Try manual (strict)** | Only if ready to decide approvals via signed `permission.decide` / second agent / CLI |
-| **Unblock Phase 2** | File/build Studio approval UI before any permanent manual default |
+| **Unblock Phase 2** | File/build RevDev approval UI before any permanent manual default |
 | **Phase 3** | Owner flip of install default — only after auto/manual dogfood felt right |
 
 ## How to flip (experiment only)

@@ -59,7 +59,7 @@ node --version
 
 ---
 
-## Studio Can't Connect to Daemon
+## RevDev Can't Connect to Daemon
 
 ### Status shows "Disconnected"
 
@@ -73,7 +73,7 @@ node --version
 
 ### Status shows "Connecting..." indefinitely
 
-Studio retries with exponential backoff (2s, 4s, 8s... up to 30s). If it never connects:
+RevDev retries with exponential backoff (2s, 4s, 8s... up to 30s). If it never connects:
 
 1. The daemon may be crashing on startup — check logs:
    ```bash
@@ -81,7 +81,7 @@ Studio retries with exponential backoff (2s, 4s, 8s... up to 30s). If it never c
    ```
 2. Look for database errors (PGlite) or license issues
 
-### Studio works but operations fail with "License required"
+### RevDev works but operations fail with "License required"
 
 You're on the Free tier. Set `REVEALUI_LICENSE_KEY` and restart the daemon. See [Getting Started](./GETTING_STARTED.md#license-activation).
 
@@ -175,10 +175,10 @@ The daemon stores all events, messages, and memory in PGlite. If the database ex
 
 ### "Update check failed"
 
-Studio checks `releases.revealui.com` first, then the GitHub `studio-latest` updater feed. If this fails:
+RevDev checks `releases.revealui.com` first, then the GitHub `studio-latest` updater feed. If this fails:
 - Check internet connectivity
 - The custom host should return JSON (HTTP 200), not a 404. GitHub fallback still works after a `studio-v*` publish
-- Studio continues working normally without updates
+- RevDev continues working normally without updates
 
 ### Update signature verification failed
 

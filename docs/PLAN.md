@@ -9,7 +9,7 @@ staleness-status: FRESH
 # RevDev — Plan
 
 **Last Updated:** 2026-08-30 (docs honesty: public `studio-v0.2.12` / `console-v0.2.0` exist; earlier body below still carries 2026-06-11 / 2026-07-21 detail where unchanged)
-**Status:** Pre-1.0 — Studio + Console + harness daemon buildable; public tags `studio-v0.2.12` and `console-v0.2.0` exist; auto-update customer loop still gated on H4 (`releases.revealui.com` 404s)
+**Status:** Pre-1.0, RevDev + Console + harness daemon buildable; public tags `studio-v0.2.12` and `console-v0.2.0` exist; auto-update customer loop still gated on H4 (`releases.revealui.com` 404s)
 **Owner:** RevealUI Studio
 
 > **The single RevDev plan.** [`MASTER_PLAN.md`](./MASTER_PLAN.md) is the stable entry point that references this file; the spec counterpart is [`SPEC.md`](./SPEC.md) (referenced by [`MASTER_SPEC.md`](./MASTER_SPEC.md)). This file absorbs and supersedes the former `PRODUCTION_LAUNCH_PLAN.md` (removed 2026-06-11) with every task status re-verified.
@@ -20,7 +20,7 @@ staleness-status: FRESH
 
 | Component | Status | How to get it today |
 |---|---|---|
-| Studio | Buildable; OS-unsigned | Local: `pnpm --filter studio tauri build`. `studio-release.yml` is cutting public tags — latest `studio-v0.2.12` (2026-08-30). Updater pubkey + signing secrets configured 2026-06-11 (H1). The release workflow reads Apple/Microsoft OS code-signing secret names (H5) and stays unsigned while they are empty. Remaining: H4 custom-domain mirror (`releases.revealui.com` still 404s) and the owner-set certificates (H7/H8). |
+| RevDev | Buildable; OS-unsigned | Local: `pnpm --filter studio tauri build`. `studio-release.yml` is cutting public tags; latest `studio-v0.2.12` (2026-08-30). Updater pubkey + signing secrets configured 2026-06-11 (H1). The release workflow reads Apple/Microsoft OS code-signing secret names (H5) and stays unsigned while they are empty. Remaining: H4 custom-domain mirror (`releases.revealui.com` still 404s) and the owner-set certificates (H7/H8). |
 | Console | Buildable | `cd apps/console && go build -o ../../rvui .` — no root `go.mod`; module lives under `apps/console/`. `console-release.yml` has cut public tag `console-v0.2.0` (2026-07-17). |
 | Harness daemon | Buildable, not published | `pnpm --filter @revdev/daemon build`; CLI at `packages/daemon/dist/cli.js`. Runs locally under systemd-user. |
 
@@ -31,9 +31,9 @@ What is true today (each item verified, not carried forward):
 - **Daemon license lifecycle:** expiry warnings and fail-closed startup remain. Every new paid dispatch verifies current local identity and hosted registration; no positive offline lease is accepted. The weekly rotation timer is retired. Trusted public-key provisioning and safe credential activation remain owner work.
 - **Per-RPC identity Phase 1 is shipped.** `agent_identity` / `agent_identity_keys` / `agent_identity_nonces` tables, DID bootstrap on `session.register`, and accept-if-present signature verification are in the daemon (`packages/daemon/src/server.ts`, `storage/schema.ts`, DID + crypto test suites). Phases 2–4 pending — see W2.
 - **RPC input validation is shipped** (former launch-plan task A1): every method has a Zod schema at `packages/daemon/src/validation/schemas.ts`.
-- **Studio dogfood Phase 1 + Phase 2 are shipped** (tokens + shadow shims for StatusDot/PanelHeader/Tooltip/ErrorAlert/Badge/Button/Card/Input/Dialog/Modal via `@revealui/presentation` ^0.9.1). Phases 3–4 remain (orange residual + delete shadow + Biome guard) — see W4.
-- **RPC catalog honesty:** `RPC_METHODS` ↔ daemon registry is contract-tested; Studio `HARNESS_RPC_MAP` is tested against `RPC_METHODS`. Desktop-only inference lifecycle stays off the map (explicit fail).
-- **Open issues:** [#15](https://github.com/revealui-studio/revdev/issues/15) Studio deploy-email test step, [#2](https://github.com/revealui-studio/revdev/issues/2) HTTP gateway (see W3), [#182](https://github.com/revealui-studio/revdev/issues/182) bridge worktree (fixed in INIT-002 Phase 0 when this plan lands).
+- **RevDev dogfood Phase 1 + Phase 2 are shipped** (tokens + shadow shims for StatusDot/PanelHeader/Tooltip/ErrorAlert/Badge/Button/Card/Input/Dialog/Modal via `@revealui/presentation` ^0.9.1). Phases 3 to 4 remain (orange residual + delete shadow + Biome guard); see W4.
+- **RPC catalog honesty:** `RPC_METHODS` ↔ daemon registry is contract-tested; RevDev `HARNESS_RPC_MAP` is tested against `RPC_METHODS`. Desktop-only inference lifecycle stays off the map (explicit fail).
+- **Open issues:** [#15](https://github.com/revealui-studio/revdev/issues/15) RevDev deploy-email test step, [#2](https://github.com/revealui-studio/revdev/issues/2) HTTP gateway (see W3), [#182](https://github.com/revealui-studio/revdev/issues/182) bridge worktree (fixed in INIT-002 Phase 0 when this plan lands).
 
 ---
 
@@ -50,16 +50,16 @@ Everything between today and the first commercial sale. Split agent-executable v
 | A1 | Zod input validation on RPC dispatch | ✅ **SHIPPED** | `packages/daemon/src/validation/schemas.ts`; invalid params → `-32602`. |
 | A2 | Versioned migration system for PGlite | ✅ **SHIPPED 2026-06-11** | `src/migrations/` registry (TS modules, not loose `.sql` — tsup bundles the daemon and runtime-loaded files don't survive the bundle) + `src/storage/migrate.ts` runner: `schema_version` table, ascending one-shot transactional application, fail-fast `MigrationError` (daemon refuses to start), future-schema refusal, pre-migration DBs adopt the `IF NOT EXISTS` baseline as a recorded no-op. `revdev-daemon migrate [--status]` subcommand (PGlite is single-process — stop the daemon first). Covered by `__tests__/migrate.test.ts`. |
 | A3 | HTTP gateway for remote daemon access | **SUPERSEDED by W3 design** | Tracked as [#2](https://github.com/revealui-studio/revdev/issues/2). The GAP-154 Phase 5 design recommends a *server-mediated* cross-machine path rather than every daemon hosting public HTTP — do not implement a daemon-hosted gateway before the W3 architecture decision is ratified. |
-| A4 | Studio UI for daemon status + lifecycle | ✅ **SHIPPED** | `apps/studio/src/components/infrastructure/{DaemonPanel,InfrastructurePanel}.tsx`. Before closing permanently, confirm start/stop/restart controls cover the systemd-managed case. |
+| A4 | RevDev UI for daemon status + lifecycle | ✅ **SHIPPED** | `apps/studio/src/components/infrastructure/{DaemonPanel,InfrastructurePanel}.tsx`. Before closing permanently, confirm start/stop/restart controls cover the systemd-managed case. |
 | A5 | Rust integration tests (Tauri bridge ↔ real daemon) | ✅ **SHIPPED 2026-06-11** | `apps/studio/src-tauri/tests/{harness_integration,daemon_ctl_integration}.rs` against a real spawned daemon (`node packages/daemon/dist/cli.js`): free-tier RPC round-trip (ping / register / health / list — `tasks.*` is license-gated pro+ and transport semantics are method-agnostic), retry-ladder exhaustion on an unreachable socket, per-call reconnect across a daemon restart (replaces the old flaky "daemon starts after 1s" timing idea), no-retry on RPC-level errors, and the `daemon_ctl` start→status→stop lifecycle through a shim binary. CI: `studio-rust-tests.yml` — path-filtered (heavy tauri compile), serial `--test-threads=1` (socket override env is process-global), deliberately **not** a required check (path-filtered SKIPPED blocks merges when required). `lib.rs` exposes `harness` + `daemon_ctl` as `pub` for the integration boundary. |
-| A6 | Console productization | **OPEN — P3** | Skip for a Studio-only launch. GitHub Releases binary (`console-release.yml` exists), Homebrew formula, deployment recipe, structured logging. Connect via the W3 transport, not a bespoke socket bridge. |
+| A6 | Console productization | **OPEN, P3** | Skip for a RevDev-only launch. GitHub Releases binary (`console-release.yml` exists), Homebrew formula, deployment recipe, structured logging. Connect via the W3 transport, not a bespoke socket bridge. |
 
 **Owner tasks (credentials, accounts, decisions):**
 
 | # | Task | Status (2026-06-11) | Notes |
 |---|---|---|---|
 | H1 | Generate Tauri updater signing keypair | ✅ **DONE 2026-06-11** | Keypair generated in tmpfs (never on persistent disk) and vaulted at `revdev/tauri-signing-{private-key,private-key-password,public-key}`; public key embedded in `tauri.conf.json` → `plugins.updater.pubkey`; `TAURI_SIGNING_PRIVATE_KEY{,_PASSWORD}` repo secrets set. Re-running the generator ROTATES the key — existing installs would reject updates signed by a new key, so don't regenerate casually. Runbook: [`KEY_GENERATION.md`](./KEY_GENERATION.md) §1. |
-| H2 | Generate license signing keypair (Ed25519) | ✅ **DONE 2026-06-10** | Canonical pair lives at `revdev/license-signing-{private,public}-key`; prod env carries it. Remaining tail: embed the public key in the Studio binary (resource or `tauri.conf.json`) and mirror to CI if integration tests need Pro+ gating. Runbook: [`KEY_GENERATION.md`](./KEY_GENERATION.md). |
+| H2 | Generate license signing keypair (Ed25519) | ✅ **DONE 2026-06-10** | Canonical pair lives at `revdev/license-signing-{private,public}-key`; prod env carries it. Remaining tail: embed the public key in the RevDev binary (resource or `tauri.conf.json`) and mirror to CI if integration tests need Pro+ gating. Runbook: [`KEY_GENERATION.md`](./KEY_GENERATION.md). |
 | H3 | Issue first customer licenses | **BLOCKED on activation owner** | Authenticated hosted issuance/containment is implemented with stable operation receipts. Trusted issuer migration and maintained RevVault expected-current promotion must complete before operational activation. |
 | H4 | Release endpoint for auto-update | **CODE SHIPPED — DNS mirror open** | Bundles now emit updater artifacts. Endpoints: `releases.revealui.com/studio/{{target}}/{{arch}}/latest.json` then GitHub `studio-latest/latest.json`. Tag `studio-v*` publishes the feed. Owner: alias `releases.revealui.com` to that JSON (domain currently 404s). |
 | H5 | CI secrets for signed builds | **PARTIAL — workflow reads secret names (GAP-273)** | Updater `TAURI_SIGNING_PRIVATE_KEY{,_PASSWORD}` set (H1). `studio-release.yml` reads `APPLE_CERTIFICATE`, `APPLE_CERTIFICATE_PASSWORD`, `APPLE_SIGNING_IDENTITY`, `APPLE_ID`, `APPLE_PASSWORD`, `APPLE_TEAM_ID`, `WINDOWS_CERTIFICATE`, and `WINDOWS_CERTIFICATE_PASSWORD`. Those OS cert secrets are still owner-set; an empty value keeps that platform unsigned. No certificate material is in the repo. |
@@ -78,7 +78,7 @@ Everything between today and the first commercial sale. Split agent-executable v
 - [x] Tauri signing keypair generated + in repo secrets (H1, 2026-06-11)
 - [ ] Customer license key verifiably unlocks Pro features end-to-end (H3 dry-run)
 - [ ] Auto-update endpoint serves `latest.json` (H4) and an update verifiably applies (v0.1.0 → v0.1.1)
-- [ ] CI secrets configured; first signed Studio build published (H5 + release)
+- [ ] CI secrets configured; first signed RevDev build published (H5 + release)
 - [ ] Customer can purchase and receive a license (H9)
 - [ ] Minimum customer docs exist: install + activate + troubleshoot (H10)
 - [x] Database migrations work so the schema can evolve post-launch (A2, 2026-06-11)
@@ -105,9 +105,9 @@ Phases 0–4 are shipped: best-effort daemon→Neon dual-write for sessions/mail
 - **Open questions for the owner before execution:** ratify server-mediated vs daemon-hosted; pairing-code-only acceptable for v1 or require signed envelopes; peer-poll interval default (60s proposed).
 - **Status: deferred** until single-machine coordination no longer suffices for a real customer; the owner triggers execution. Acceptance criteria live in the internal GAP-154 tracker (the YAML is the source of truth).
 
-### W4 — Studio dogfood: adopt `@revealui/presentation`
+### W4: RevDev dogfood: adopt `@revealui/presentation`
 
-Phase 1 (token foundation) shipped 2026-05-16 via [#67](https://github.com/revealui-studio/revdev/pull/67)/[#68](https://github.com/revealui-studio/revdev/pull/68). Phase 2 shims landed on `test` (PR series through [#297](https://github.com/revealui-studio/revdev/pull/297)). Phase 4 relocated those wrappers to `src/components/adapters/` and banned `components/ui` via Studio-only Biome `noRestrictedImports` ([#347](https://github.com/revealui-studio/revdev/pull/347)): StatusDot, PanelHeader, Tooltip, ErrorAlert, Badge, Button, Card, Input, Dialog, Modal; ConfirmDialog stays a Studio composition over Modal.
+Phase 1 (token foundation) shipped 2026-05-16 via [#67](https://github.com/revealui-studio/revdev/pull/67)/[#68](https://github.com/revealui-studio/revdev/pull/68). Phase 2 shims landed on `test` (PR series through [#297](https://github.com/revealui-studio/revdev/pull/297)). Phase 4 relocated those wrappers to `src/components/adapters/` and banned `components/ui` via RevDev-only Biome `noRestrictedImports` ([#347](https://github.com/revealui-studio/revdev/pull/347)): StatusDot, PanelHeader, Tooltip, ErrorAlert, Badge, Button, Card, Input, Dialog, Modal; ConfirmDialog stays a RevDev composition over Modal.
 
 | Phase | Scope | Status |
 |---|---|---|
@@ -128,9 +128,9 @@ Carve-outs that stay: `codemirror`/`@codemirror/*` (editor) and `@xterm/*` (term
 
 | Release | Gates |
 |---|---|
-| Studio v0.1.0 (signed) | H1 + H4 + H5; macOS additionally H7, Windows additionally H8. First tag exercises `studio-release.yml` end-to-end. |
+| RevDev v0.1.0 (signed) | H1 + H4 + H5; macOS additionally H7, Windows additionally H8. First tag exercises `studio-release.yml` end-to-end. |
 | Console v0.1.0 | A6 + `console-release.yml` first tag. |
-| Daemon on npm | Not planned until after first Studio release; daemon ships embedded today. |
+| Daemon on npm | Not planned until after first RevDev release; daemon ships embedded today. |
 
 ### W7 — Synchronous, secure agent-to-agent messaging (real-time directives) — BACKLOG, owner unblocks
 
@@ -164,17 +164,17 @@ Source of truth: internal audit (2026-06-23) + 2026-07-09 remediation re-verify 
 ## Dogfood milestones (owner using RevDev daily)
 
 - [x] Daemon as the fleet's live coordination backbone (sessions/mail/files/tasks/events RPCs in daily agent use)
-- [x] Studio dev launch under WSLg (verified working 2026-05-07)
-- [ ] Prebuilt Studio release artifact installed and self-updating (gated on H1/H4)
-- [ ] A full work session driven from Studio (editor + agents + terminal) instead of a terminal-only session
+- [x] RevDev dev launch under WSLg (verified working 2026-05-07)
+- [ ] Prebuilt RevDev release artifact installed and self-updating (gated on H1/H4)
+- [ ] A full work session driven from RevDev (editor + agents + terminal) instead of a terminal-only session
 - [ ] One ops task handled exclusively through Console over SSH
 
 ## Exit criteria (product)
 
 1. Two or more coding agents coordinate work via the harness daemon without human relay; messages are injected automatically into agent context.
-2. Studio shows live agent status and supports message compose.
+2. RevDev shows live agent status and supports message compose.
 3. File conflicts are detected and surfaced before they cause merge issues.
-4. Studio and Console build and release from this repo with native CI pipelines.
+4. RevDev and Console build and release from this repo with native CI pipelines.
 5. A paying customer can purchase, activate (JWT license), and auto-update.
 
 ---

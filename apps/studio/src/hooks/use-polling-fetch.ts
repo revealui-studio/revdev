@@ -10,7 +10,7 @@
  * against a torn-down React tree, which crashed React 19's
  * dispatchSetState path with "ReferenceError: window is not defined".
  * The Pillar 1 §C audit catalogued ~30 production surfaces sharing
- * this gap (revdev studio + revealui admin + @revealui/ai Pro hooks).
+ * this gap (the revdev desktop app + revealui admin + @revealui/ai Pro hooks).
  *
  * Behavioral contract:
  *   - Fires fn(signal) on mount.

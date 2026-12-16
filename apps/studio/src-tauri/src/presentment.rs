@@ -11,7 +11,7 @@
 use tauri::{AppHandle, Manager, PhysicalPosition};
 
 /// Why a WSL Studio window will not appear on the Windows desktop.
-pub const WSL_UNPRESENTABLE: &str = "Studio cannot put a window on your desktop. \
+pub const WSL_UNPRESENTABLE: &str = "RevDev cannot put a window on your desktop. \
 WSLg's RDP display (msrdc) is not connected, so Linux GUI windows stay on a \
 hidden 640x480 compositor. Repair WSLg, then launch this source tree again. \
 The Windows Start Menu app is a separate install and will not pick up this tree.";

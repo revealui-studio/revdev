@@ -26,7 +26,7 @@ and human client hits the same chokepoint. Two postures were on the table:
 ## Why
 
 - A daemon RPC that silently rewrites bytes makes the caller believe it wrote
-  what it sent. That is worse for agents and for Studio than a loud failure.
+  what it sent. That is worse for agents and for RevDev than a loud failure.
 - The Claude hook remains a **fast-feedback convenience** (rewrite on Edit/Write).
   It can be deleted without weakening the daemon guarantee.
 - CI (`pnpm lint` / `cargo fmt --check`) remains the merge guarantee. This

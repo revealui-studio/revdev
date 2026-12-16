@@ -117,7 +117,7 @@ function MainApp() {
   if (loading) {
     return (
       <div className="flex h-screen flex-col items-center justify-center gap-2 bg-surface-0">
-        <div className="text-fg-muted">Loading your Studio setup</div>
+        <div className="text-fg-muted">Loading your RevDev setup</div>
         <p className="text-sm text-fg-subtle">Reading the local config for this machine.</p>
       </div>
     );
@@ -127,7 +127,7 @@ function MainApp() {
     return (
       <div className="flex h-screen items-center justify-center bg-surface-0">
         <div className="w-full max-w-sm space-y-3 px-6 text-center">
-          <h1 className="text-lg font-semibold text-fg">Studio could not read its local config</h1>
+          <h1 className="text-lg font-semibold text-fg">RevDev could not read its local config</h1>
           <p className="text-sm text-fg-muted">
             {error ?? 'The config file is missing or unreadable.'}
           </p>

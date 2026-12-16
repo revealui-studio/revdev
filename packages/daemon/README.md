@@ -137,7 +137,7 @@ echo '{"jsonrpc":"2.0","id":1,"method":"ping"}' | \
 
 ## Loop guard
 
-`loop.arm`, `loop.tick`, and `loop.status` track a Studio-attached run and
+`loop.arm`, `loop.tick`, and `loop.status` track a RevDev-attached run and
 signal when it stops advancing. The default noop limit is 3 consecutive
 ticks with `advanced: false`. Omit `noopLimit` and that default is what the
 daemon applies. A tick against an unknown loop is an error.
