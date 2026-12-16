@@ -1,4 +1,4 @@
-name: Studio Release
+name: RevDev Release
 
 on:
   push:
@@ -267,7 +267,7 @@ jobs:
             Remove-Item -Force -ErrorAction SilentlyContinue $pfx, $b64
           }
 
-      - name: Build Studio (Tauri)
+      - name: Build RevDev (Tauri)
         uses: tauri-apps/tauri-action@1deb371b0cd8bd54025b384f1cd735e725c4060f # v1.0.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -310,7 +310,7 @@ jobs:
           test -f latest.json
           if ! gh release view studio-latest -R RevealUIStudio/revdev >/dev/null 2>&1; then
             gh release create studio-latest -R RevealUIStudio/revdev \
-              --title "Studio updater feed" \
-              --notes "Rolling Tauri updater manifest. Install a studio-v* release, not this tag."
+              --title "RevDev updater feed" \
+              --notes "Rolling Tauri updater manifest. Install a versioned RevDev release (studio-v* tag), not this one."
           fi
           gh release upload studio-latest latest.json -R RevealUIStudio/revdev --clobber

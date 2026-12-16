@@ -46,7 +46,7 @@ export default function Dashboard() {
           detail={system?.distribution ?? 'Unknown'}
         />
         <ServiceCard
-          title="Studio Drive"
+          title="RevDev Drive"
           status={mount?.mounted ? 'running' : 'stopped'}
           detail={
             mount?.mounted

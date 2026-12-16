@@ -85,7 +85,7 @@ fn config_path() -> Result<PathBuf, String> {
 
 fn config_path_from(base: Option<PathBuf>) -> Result<PathBuf, String> {
     let base =
-        base.ok_or_else(|| "Cannot locate the Studio configuration directory".to_string())?;
+        base.ok_or_else(|| "Cannot locate the RevDev configuration directory".to_string())?;
     Ok(base.join("revealui-studio").join("config.json"))
 }
 
@@ -98,33 +98,33 @@ fn load_config_at(path: &std::path::Path) -> Result<StudioConfig, String> {
             loop {
                 match fs::symlink_metadata(&ancestor) {
                     Ok(_) if ancestor == path => {
-                        return Err("Cannot read existing Studio configuration entry".into());
+                        return Err("Cannot read existing RevDev configuration entry".into());
                     }
                     Ok(metadata) if metadata.file_type().is_symlink() => {
                         fs::metadata(&ancestor).map_err(|error| {
-                            format!("Cannot resolve Studio configuration ancestor: {error}")
+                            format!("Cannot resolve RevDev configuration ancestor: {error}")
                         })?;
                         break;
                     }
                     Ok(_) => break,
                     Err(probe) if probe.kind() == std::io::ErrorKind::NotFound => {
                         if !ancestor.pop() {
-                            return Err("Cannot establish absence of Studio configuration".into());
+                            return Err("Cannot establish absence of RevDev configuration".into());
                         }
                     }
                     Err(probe) => {
-                        return Err(format!("Cannot inspect Studio configuration: {probe}"))
+                        return Err(format!("Cannot inspect RevDev configuration: {probe}"))
                     }
                 }
             }
             return Ok(StudioConfig::default());
         }
-        Err(error) => return Err(format!("Cannot read Studio configuration: {error}")),
+        Err(error) => return Err(format!("Cannot read RevDev configuration: {error}")),
     };
     serde_json::from_str(&content).map_err(|error| {
         // Saved wizard drafts may contain secrets; diagnostics must not echo values.
         format!(
-            "Cannot parse Studio configuration ({:?}) at line {}, column {}",
+            "Cannot parse RevDev configuration ({:?}) at line {}, column {}",
             error.classify(),
             error.line(),
             error.column()

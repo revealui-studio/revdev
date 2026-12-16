@@ -9,7 +9,7 @@ function isTauri(): boolean {
 function requireTauri(operation: string): void {
   if (isTauri()) return;
   markDegraded('Demo mode. No deployment operation was performed.');
-  throw new Error(`Demo mode cannot ${operation}. Run Studio to perform this operation.`);
+  throw new Error(`Demo mode cannot ${operation}. Run RevDev to perform this operation.`);
 }
 
 // ── Vercel ─────────────────────────────────────────────────────────────────

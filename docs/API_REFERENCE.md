@@ -80,7 +80,7 @@ Run a stale-session reap pass on demand: marks sessions older than `staleDays` a
 ### `session.register`
 **Tier**: Free
 
-Register a new agent session. Returns a sessionId to use as identity. Two ownership models: pass `publicKeyPem` for a client-owned (Studio) identity, or omit it for a daemon-minted identity (headless hooks).
+Register a new agent session. Returns a sessionId to use as identity. Two ownership models: pass `publicKeyPem` for a client-owned (RevDev) identity, or omit it for a daemon-minted identity (headless hooks).
 
 **Params**:
 | Field | Type | Description |
@@ -90,7 +90,7 @@ Register a new agent session. Returns a sessionId to use as identity. Two owners
 | `workDir` | string? | Agent's working directory (alias: `task`) |
 | `backend` | string? | Agent backend type, e.g. "studio", "mcp-agent" (alias: `env`) |
 | `pid` | number? | Caller process ID |
-| `publicKeyPem` | string? | Client-owned Ed25519 SPKI PEM public key (Studio zero-9P model); the fingerprint must be in the daemon's trust anchor or registration fails with -32004 |
+| `publicKeyPem` | string? | Client-owned Ed25519 SPKI PEM public key (RevDev zero-9P model); the fingerprint must be in the daemon's trust anchor or registration fails with -32004 |
 
 **Response**: `{ sessionId: string, agentId: string, agentName: string, backend: string, did: string, publicKeyPem: string, privateKeyPem?: string, warnings?: unknown[], session: { id, env, task } }`
 
@@ -99,7 +99,7 @@ Register a new agent session. Returns a sessionId to use as identity. Two owners
 | Client | How it stores the key |
 |--------|------------------------|
 | Claude Code / Grok hooks | `~/.local/share/revealui/hook-identities/<agentId>.json` |
-| Studio Ubuntu Inference Snap / Ollama spawn | in-memory on the agent process for signed `session.end` |
+| RevDev Ubuntu Inference Snap / Ollama spawn | in-memory on the agent process for signed `session.end` |
 | MCP bridge | `REVDEV_AGENT_DID` + `REVDEV_AGENT_PRIVATE_KEY_PEM` env |
 | Fallback | revvault `revdev/agents/<agentId>/identity/ed25519-private` |
 

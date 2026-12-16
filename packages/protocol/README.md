@@ -1,6 +1,6 @@
 # @revdev/protocol
 
-JSON-RPC 2.0 type definitions shared between Studio, Terminal, and the Harness Daemon.
+JSON-RPC 2.0 type definitions shared between the RevDev desktop app, Terminal, and the Harness Daemon.
 
 ## Methods
 
@@ -22,10 +22,10 @@ All method name constants are exported as `RPC_METHODS` from `src/methods.ts`.
 | Merge pipeline | `merge.request`, `merge.status`, `merge.list`, `merge.update` |
 | Memory | `memory.store`, `memory.query` |
 
-## Loop guard contract (Studio daemon)
+## Loop guard contract (RevDev daemon)
 
-Product runtimes that are Studio-attached report loop progress on the harness
-socket so LoopGuard can stop a run that is not advancing. Non-Studio paths do
+Product runtimes that are RevDev-attached report loop progress on the harness
+socket so LoopGuard can stop a run that is not advancing. Paths not attached to RevDev do
 not call these methods. The typed call shape lives in `src/loop-contract.ts`
 (`armDaemonLoop`, `tickDaemonLoop`, `statusDaemonLoop`).
 

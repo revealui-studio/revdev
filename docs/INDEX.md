@@ -6,7 +6,7 @@ updated: 2026-09-23
 
 # RevDev — Documentation Index
 
-Agent-first SDLC toolkit: Studio (Tauri 2 desktop) + Console (Go SSH TUI) + harness daemon (JSON-RPC over Unix socket).
+Agent-first SDLC toolkit: RevDev desktop app (Tauri 2) + Console (Go SSH TUI) + harness daemon (JSON-RPC over Unix socket).
 
 ## This repo's masters
 

@@ -1301,7 +1301,7 @@ class UntrustedClientKeyError extends Error {
     super(
       `untrusted client identity: (agentId ${agentId}, fingerprint ${fingerprint}) is not in ` +
         `the trust anchor ${anchorPath}. A client identity may only be enrolled for the ` +
-        `install-provisioned (agentId, key) pair. If this is a fresh install, run the Studio ` +
+        `install-provisioned (agentId, key) pair. If this is a fresh install, run the RevDev ` +
         `daemon setup to provision it.`,
     );
     this.name = 'UntrustedClientKeyError';

@@ -210,7 +210,7 @@ afterEach(() => {
 describe('browser deployment boundary', () => {
   it.each(operations)('rejects $name before creating operational evidence', async ({ run }) => {
     await expect(run()).rejects.toThrow(
-      /Demo mode cannot .*\. Run Studio to perform this operation\./,
+      /Demo mode cannot .*\. Run RevDev to perform this operation\./,
     );
     expect(invoke).not.toHaveBeenCalled();
     expect(isDegradedMode()).toBe(true);

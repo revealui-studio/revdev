@@ -507,18 +507,18 @@ describe('formatInvokeError', () => {
 
   it('never renders [object Object]', async () => {
     const { invokeErrorMessage } = await import('../../lib/invoke');
-    expect(invokeErrorMessage({ kind: 'Io' })).toBe('Studio command failed');
-    expect(invokeErrorMessage({})).toBe('Studio command failed');
+    expect(invokeErrorMessage({ kind: 'Io' })).toBe('RevDev command failed');
+    expect(invokeErrorMessage({})).toBe('RevDev command failed');
   });
 
   it('rewrites relay/daemon failures into a Connect Agent line', async () => {
     const { formatDaemonUnreachable, isDaemonUnreachable } = await import('../../lib/invoke');
     expect(isDaemonUnreachable('Relay closed without response')).toBe(true);
     expect(formatDaemonUnreachable('Relay closed without response')).toBe(
-      'Studio lost the WSL agent relay. Connect Agent to open it again.',
+      'RevDev lost the WSL agent relay. Connect Agent to open it again.',
     );
     expect(formatDaemonUnreachable('Relay spawn failed: WslLaunch HRESULT 0x80070002')).toBe(
-      'Studio could not start the WSL agent relay. Connect Agent to try again.',
+      'RevDev could not start the WSL agent relay. Connect Agent to try again.',
     );
     expect(formatDaemonUnreachable('RPC timeout after 10s: ping')).toBe(
       'The WSL agent did not answer in time. Connect Agent to try again.',

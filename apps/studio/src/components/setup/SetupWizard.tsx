@@ -88,7 +88,7 @@ export default function SetupWizard({ onComplete, onDismiss }: SetupWizardProps)
         <div className="space-y-4">
           <p className="text-sm leading-relaxed text-fg-muted">
             Completing Setup installs the agent relay (no-op on native Unix) and continues into
-            Studio. WSL, Nix, DevPod, and git identity are optional checks — they do not block
+            RevDev. WSL, Nix, DevPod, and git identity are optional checks; they do not block
             Complete. Skip hides the wizard for this launch. Agent Approvals live under Agent in the
             sidebar.
           </p>

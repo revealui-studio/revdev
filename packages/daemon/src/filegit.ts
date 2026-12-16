@@ -728,7 +728,7 @@ registerHandler('project.open', async (params, db, ctx) => {
   );
   if (originRow.rows[0]?.key_origin === 'daemon') {
     throw new Error(
-      'project.open: daemon-minted identities may not own filesystem roots — use a client-owned (Studio) identity',
+      'project.open: daemon-minted identities may not own filesystem roots; use a client-owned (RevDev) identity',
     );
   }
   // Refuse to register a git repo whose config carries an exec-bearing key.

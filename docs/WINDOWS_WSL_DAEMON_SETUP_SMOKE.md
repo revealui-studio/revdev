@@ -1,6 +1,6 @@
 # Windows + WSL daemon_setup smoke
 
-Runtime smoke for the Windows Studio `daemon_setup` path: stage the Linux relay inside WSL, `systemctl --user enable` the `revdev-daemon` unit, write the trust anchor with `sudo tee`, then `session.register` and a signed `file.write` round trip.
+Runtime smoke for the Windows RevDev `daemon_setup` path: stage the Linux relay inside WSL, `systemctl --user enable` the `revdev-daemon` unit, write the trust anchor with `sudo tee`, then `session.register` and a signed `file.write` round trip.
 
 This smoke must be run by the owner on the Windows + WSL laptop. A CI runner has no WSL distro and cannot perform it. Record the result in the table at the end of this file (copy the table into the run notes; do not commit the filled-in table).
 
@@ -137,7 +137,7 @@ rm -f "${HOME}/.config/systemd/user/revdev-daemon.service"
 
 Do not remove other files in that directory. Do not `daemon-reload` until step 2, and do not `start`.
 
-4. Locate the existing Studio identity file from Windows PowerShell. This prints a path only.
+4. Locate the existing RevDev identity file from Windows PowerShell. This prints a path only.
 
 ```powershell
 $identity = Join-Path $env:LOCALAPPDATA "revealui-studio\studio-identity.json"
@@ -153,7 +153,7 @@ export STUDIO_IDENTITY_PATH="<the wslpath line>"
 test -f "$STUDIO_IDENTITY_PATH"
 ```
 
-Fail: `wslpath` errors, or `test -f` fails. The file is created by `load_or_create_identity` when Studio runs `daemon_setup`, and that command starts the daemon. If the file is missing, stop this smoke. Do not launch Studio setup to mint an identity.
+Fail: `wslpath` errors, or `test -f` fails. The file is created by `load_or_create_identity` when RevDev runs `daemon_setup`, and that command starts the daemon. If the file is missing, stop this smoke. Do not launch RevDev setup to mint an identity.
 
 Rollback: none. Do not delete an existing identity file. It is the install's signing seed.
 
@@ -169,7 +169,7 @@ cargo build --release --manifest-path apps/studio/relay/Cargo.toml
 
 Expected output: cargo finishes with an `revdev-relay` release binary at `apps/studio/relay/target/release/revdev-relay`. Exit 0.
 
-Stage. `daemon_setup` runs this fragment after `wslpath -a` on the Windows resource directory (`REVDEV_SETUP_PAYLOAD`, or the Studio resource dir plus `wsl`). For this smoke the payload directory is the release directory just built. Set `WSL_PAYLOAD` to that directory (a WSL path, not a `C:\` path).
+Stage. `daemon_setup` runs this fragment after `wslpath -a` on the Windows resource directory (`REVDEV_SETUP_PAYLOAD`, or the RevDev resource dir plus `wsl`). For this smoke the payload directory is the release directory just built. Set `WSL_PAYLOAD` to that directory (a WSL path, not a `C:\` path).
 
 ```bash
 set -euo pipefail
@@ -181,7 +181,7 @@ chmod +x "${HOME}/.local/bin/revdev-relay"
 file "${HOME}/.local/bin/revdev-relay"
 ```
 
-The product command Studio runs from Windows, for the same copy, is:
+The product command RevDev runs from Windows, for the same copy, is:
 
 ```bat
 wsl.exe -d Ubuntu -e wslpath -a <WINDOWS_PAYLOAD_DIR>
@@ -222,7 +222,7 @@ systemctl --user is-enabled revdev-daemon
 systemctl --user is-active revdev-daemon || true
 ```
 
-The same argv Studio uses, without `--now`:
+The same argv RevDev uses, without `--now`:
 
 ```bat
 wsl.exe -d Ubuntu -e systemctl --user daemon-reload
@@ -360,7 +360,7 @@ systemctl --user is-active revdev-daemon
 
 Expected output: `start` exits 0. `is-active` prints `active`.
 
-Reachability uses the staged relay. Studio's Windows child command (`relay_shell_command` in `win_process.rs`) is:
+Reachability uses the staged relay. RevDev's Windows child command (`relay_shell_command` in `win_process.rs`) is:
 
 ```text
 /bin/bash -c "exec \"$HOME/.local/bin/revdev-relay\" \"$HOME/.local/share/revealui/harness.sock\""
@@ -394,7 +394,7 @@ Expected: `inactive`. Do not run `stop` if this smoke was not what started the u
 
 ### session.register
 
-`session.register` is unsigned (`harness.rs` treats it as exempt). Params match Studio: `agentId`, `agentName` `studio-ui`, `workDir`, `backend` `studio`, `publicKeyPem`. `workDir` here is the scratch repo from step 5's directory, created first so the session row does not store a home path. This does not call `file.write` yet.
+`session.register` is unsigned (`harness.rs` treats it as exempt). Params match RevDev: `agentId`, `agentName` `studio-ui`, `workDir`, `backend` `studio`, `publicKeyPem`. `workDir` here is the scratch repo from step 5's directory, created first so the session row does not store a home path. This does not call `file.write` yet.
 
 ```bash
 set -euo pipefail
@@ -502,7 +502,7 @@ Run `stop` only if this smoke started the unit. The registered session row lives
 
 ## Step 5. Signed file.write round trip
 
-`file.write` requires a signature and a `project.open` on a git repo (`filegit-signed.test.ts`). `project.open` is signature-required. Studio's `rpc_call` adds `actorAgentId` and signs the params it actually sends (`signing.rs`). This step does the same. The scratch repo from step 4 must still exist and must sit under the WSL home, not under `/mnt/c` (that mount is never-bound).
+`file.write` requires a signature and a `project.open` on a git repo (`filegit-signed.test.ts`). `project.open` is signature-required. RevDev's `rpc_call` adds `actorAgentId` and signs the params it actually sends (`signing.rs`). This step does the same. The scratch repo from step 4 must still exist and must sit under the WSL home, not under `/mnt/c` (that mount is never-bound).
 
 ```bash
 set -euo pipefail

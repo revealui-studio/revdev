@@ -1,7 +1,7 @@
 # WSL payload
 
 `revdev-relay` is the Linux ELF Setup copies to `$HOME/.local/bin` on
-Windows. The file is produced by Studio Release (`linux-relay` job) and
+Windows. The file is produced by RevDev Release (`linux-relay` job) and
 is gitignored. Build locally with:
 
 ```bash

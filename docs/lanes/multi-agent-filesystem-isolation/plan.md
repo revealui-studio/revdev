@@ -126,7 +126,7 @@ allowlist (`filegit.ts:121-149`).
 
 ### 5.5 Grant/share (item 5)
 This release: signed `project.grant(root, granteeAgentId, mode)` — **owner-only** — and
-`project.revoke`; non-transitive; revocable; Studio brokers via the owner key. Fast-follow: UI, TTL,
+`project.revoke`; non-transitive; revocable; RevDev brokers via the owner key. Fast-follow: UI, TTL,
 sub-grants, audit log. Some grant path MUST ship same release or users disable isolation.
 
 ### 5.6 Scope coordination methods (item 6)

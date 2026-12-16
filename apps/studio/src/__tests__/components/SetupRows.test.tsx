@@ -79,10 +79,10 @@ describe('NixRow', () => {
 });
 
 describe('DevPodRow', () => {
-  it('shows "Studio drive mounted" when mounted', () => {
+  it('shows "RevDev drive mounted" when mounted', () => {
     const setup = createMockSetup({ devbox_mounted: true });
     render(<DevPodRow setup={setup} />);
-    expect(screen.getByText('Studio drive mounted')).toBeInTheDocument();
+    expect(screen.getByText('RevDev drive mounted')).toBeInTheDocument();
   });
 
   it('shows Mount button when not mounted', () => {

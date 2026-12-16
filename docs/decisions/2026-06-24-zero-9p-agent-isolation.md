@@ -37,7 +37,7 @@ productized multi-agent (Pro) configuration makes load-bearing, plus one escape 
      claimed at enrollment with proof of key possession. The anchor degrades from *the* authorization
      root to **alias-claim policy**.
    2a. **Client-owned vs. daemon-minted identities are explicitly distinct.** A `key_origin` column
-   (`'client' | 'daemon'`) tracks whether the private key lives in the client vault (Studio/Windows)
+   (`'client' | 'daemon'`) tracks whether the private key lives in the client vault (RevDev/Windows)
    or was minted by the daemon for headless hooks. Only `'client'` identities may own filesystem
    roots; `'daemon'` identities are explicitly outside the Pro isolation guarantee.
 3. **Layer A is the RPC gate, not the sole wall.** (A) daemon per-agent authorization (signature gate,

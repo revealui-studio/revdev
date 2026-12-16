@@ -124,8 +124,8 @@ export function DevPodRow({ setup }: SetupStepsProps) {
     <SetupRow
       label="DevPod"
       done={setup.status?.devbox_mounted ?? false}
-      doneText="Studio drive mounted"
-      pendingText="Studio drive not mounted"
+      doneText="RevDev drive mounted"
+      pendingText="RevDev drive not mounted"
       action={
         !setup.status?.devbox_mounted ? (
           <Button variant="primary" size="sm" onClick={setup.doMount} loading={setup.mounting}>

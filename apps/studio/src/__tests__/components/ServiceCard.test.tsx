@@ -19,7 +19,7 @@ describe('ServiceCard', () => {
   });
 
   it('renders stopped status', () => {
-    render(<ServiceCard title="Studio Drive" status="stopped" detail="Not mounted" />);
+    render(<ServiceCard title="RevDev Drive" status="stopped" detail="Not mounted" />);
 
     expect(screen.getByText('stopped')).toBeInTheDocument();
     expect(screen.getByText('Not mounted')).toBeInTheDocument();

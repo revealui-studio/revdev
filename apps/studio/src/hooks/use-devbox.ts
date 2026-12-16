@@ -21,7 +21,7 @@ export function useDevBox() {
 
   const mount = useCallback(async () => {
     setState({ operating: true, log: [], error: null });
-    appendLog('Mounting Studio drive...');
+    appendLog('Mounting RevDev drive...');
     try {
       const result = await mountDevbox();
       appendLog(result);
@@ -35,7 +35,7 @@ export function useDevBox() {
 
   const unmount = useCallback(async () => {
     setState({ operating: true, log: [], error: null });
-    appendLog('Unmounting Studio drive...');
+    appendLog('Unmounting RevDev drive...');
     try {
       const result = await unmountDevbox();
       appendLog(result);

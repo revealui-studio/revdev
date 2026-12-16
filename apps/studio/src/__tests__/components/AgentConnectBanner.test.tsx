@@ -7,13 +7,13 @@ describe('AgentConnectBanner', () => {
     const onConnect = vi.fn();
     render(
       <AgentConnectBanner
-        message="Studio lost the WSL agent relay. Connect Agent to open it again."
+        message="RevDev lost the WSL agent relay. Connect Agent to open it again."
         connecting={false}
         onConnect={onConnect}
       />,
     );
     expect(
-      screen.getByText('Studio lost the WSL agent relay. Connect Agent to open it again.'),
+      screen.getByText('RevDev lost the WSL agent relay. Connect Agent to open it again.'),
     ).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Connect Agent' }));
     expect(onConnect).toHaveBeenCalledTimes(1);
@@ -22,7 +22,7 @@ describe('AgentConnectBanner', () => {
   it('disables Connect Agent while connecting', () => {
     render(
       <AgentConnectBanner
-        message="Studio lost the WSL agent relay. Connect Agent to open it again."
+        message="RevDev lost the WSL agent relay. Connect Agent to open it again."
         connecting={true}
         onConnect={vi.fn()}
       />,

@@ -9,7 +9,7 @@ staleness-status: FRESH
 # RevDev — Master Plan
 
 **Last Updated:** 2026-08-19
-**Status:** Pre-1.0 — Studio + Console + harness daemon all buildable; public tags `studio-v0.2.11` and `console-v0.2.0` exist
+**Status:** Pre-1.0, RevDev + Console + harness daemon all buildable; public tags `studio-v0.2.11` and `console-v0.2.0` exist
 **Owner:** RevealUI Studio (`founder@revealui.com`)
 **Repo:** [revealui-studio/revdev](https://github.com/revealui-studio/revdev)
 
@@ -23,13 +23,13 @@ staleness-status: FRESH
 
 **One product, two interfaces, one daemon:**
 
-- **Studio** — Tauri 2 + React 19 desktop AI editor + agent coordination dashboard
+- **RevDev**: Tauri 2 + React 19 desktop AI editor + agent coordination dashboard
 - **Console** — Go + Bubble Tea SSH TUI ops cockpit (agent health, deploys, billing, alerts)
-- **Harness daemon** (Node.js) — coordinates agents, manages PTY sessions, routes tools to the RevealUI API. Studio and Console are different UIs for the same daemon.
+- **Harness daemon** (Node.js): coordinates agents, manages PTY sessions, routes tools to the RevealUI API. RevDev and Console are different UIs for the same daemon.
 
 ## Where things stand
 
-Current verified state, workstreams (launch readiness, identity rollout, cross-machine coordination, Studio dogfood, Console, releases), the owner action queue, and exit criteria: **[`PLAN.md`](./PLAN.md)**.
+Current verified state, workstreams (launch readiness, identity rollout, cross-machine coordination, RevDev dogfood, Console, releases), the owner action queue, and exit criteria: **[`PLAN.md`](./PLAN.md)**.
 
 ## See also
 
