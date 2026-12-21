@@ -72,7 +72,8 @@ func TestFallbackTiers_AllHaveDescription(t *testing.T) {
 func TestFallbackTiers_PaidTiersHavePeriod(t *testing.T) {
 	tiers := fallbackTiers()
 	for _, tier := range tiers {
-		if tier.ID != "free" && tier.Period == "" {
+		// Enterprise is inquire only, so it carries no billing period.
+		if tier.ID != "free" && tier.ID != "enterprise" && tier.Period == "" {
 			t.Errorf("paid tier %q has no period", tier.ID)
 		}
 	}
@@ -96,8 +97,8 @@ func TestFallbackTiers_Prices(t *testing.T) {
 	expected := map[string]struct{ price, period string }{
 		"free":       {"$0", ""},
 		"pro":        {"$49", "/mo"},
-		"max":        {"$299", "/mo"},
-		"enterprise": {"$1499", "/mo"},
+		"max":        {"$99", "/mo"},
+		"enterprise": {"inquire", ""},
 	}
 	for _, tier := range tiers {
 		want, ok := expected[tier.ID]
@@ -124,7 +125,7 @@ func TestFallbackTiers_Features(t *testing.T) {
 		"free":       {"1 site", "3 users", "Local AI inference", "Community support", "Full source access"},
 		"pro":        {"5 sites", "25 users", "AI agents", "Stripe payments", "10K tasks/mo", "RevVault desktop + rotation", "Email support (48h)"},
 		"max":        {"15 sites", "100 users", "Full AI memory", "Audit logging", "50K tasks/mo", "Email support (24h)"},
-		"enterprise": {"Unlimited sites", "Unlimited users", "OAuth", "x402 agent payments (soon)", "Unlimited tasks", "Slack support (4h SLA)"},
+		"enterprise": {"Unlimited sites", "Unlimited users", "OAuth", "x402 agent payments (soon)", "Unlimited tasks", "Priority support during business hours"},
 	}
 	for _, tier := range tiers {
 		want, ok := expected[tier.ID]
@@ -151,8 +152,8 @@ func TestFallbackTiers_CanonicalCatalogValues(t *testing.T) {
 	expected := []want{
 		{id: "free", name: "Free (OSS)", price: "$0"},
 		{id: "pro", name: "Pro", price: "$49"},
-		{id: "max", name: "Max", price: "$299"},
-		{id: "enterprise", name: "Enterprise", price: "$1499"},
+		{id: "max", name: "Max", price: "$99"},
+		{id: "enterprise", name: "Enterprise", price: "inquire"},
 	}
 
 	tiers := fallbackTiers()
