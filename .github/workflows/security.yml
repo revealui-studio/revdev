@@ -81,7 +81,7 @@ jobs:
 
       # JS/TS-specific setup: install deps so CodeQL sees the full module graph.
       # Don't pin a version on pnpm/action-setup — the root package.json's
-      # `packageManager` field already specifies `pnpm@12.12.1`, and the
+      # `packageManager` field already specifies `pnpm@12.30.1`, and the
       # action errors with "Multiple versions of pnpm specified" if both
       # are set.
       - if: matrix.language == 'javascript-typescript'
@@ -90,7 +90,7 @@ jobs:
       - if: matrix.language == 'javascript-typescript'
         uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6
         with:
-          node-version: 26.14.0
+          node-version: 26.15.1
           cache: pnpm
 
       - if: matrix.language == 'javascript-typescript'

@@ -616,11 +616,11 @@ test('other-only execute bit does not authorize the compiler shim for its owner'
   assert.equal(existsSync(f.options.output), false);
 });
 
-test('native profile accepts only reviewed Linux x64 Node 26.14.0 ABI 147', () => {
+test('native profile accepts only reviewed Linux x64 Node 26.15.1 ABI 147', () => {
   const reviewed = {
     platform: 'linux',
     arch: 'x64',
-    version: 'v26.14.0',
+    version: 'v26.15.1',
     versions: { modules: '147' },
   };
   assert.doesNotThrow(() => assertNativeRuntime(reviewed));
@@ -628,6 +628,8 @@ test('native profile accepts only reviewed Linux x64 Node 26.14.0 ABI 147', () =
     { version: 'v24.21.0', versions: { modules: '137' } },
     { versions: { modules: '137' } },
     { version: 'v26.13.1' },
+    { version: 'v26.14.0' },
+    { version: 'v26.15.0' },
     { version: 'v26.13.0' },
     { platform: 'darwin' },
     { arch: 'arm64' },
