@@ -14,6 +14,7 @@ import Button from '../adapters/Button';
 interface SidebarProps {
   currentPage: Page;
   onNavigate: (page: Page) => void;
+  availablePages?: readonly Page[];
 }
 
 type NavItem = { page: Page; label: string; icon: string };
@@ -74,7 +75,7 @@ function groupForPage(page: Page): NavGroupId {
   return 'operate';
 }
 
-export default function Sidebar({ currentPage, onNavigate }: SidebarProps) {
+export default function Sidebar({ currentPage, onNavigate, availablePages }: SidebarProps) {
   const activeGroup = useMemo(() => groupForPage(currentPage), [currentPage]);
   const [openGroups, setOpenGroups] = useState<Record<NavGroupId, boolean>>(() => ({
     operate: activeGroup === 'operate',
@@ -107,6 +108,10 @@ export default function Sidebar({ currentPage, onNavigate }: SidebarProps) {
       </div>
       <nav className="flex-1 space-y-1 overflow-y-auto px-2 py-3" aria-label="RevDev">
         {NAV_GROUPS.map((group) => {
+          const items = availablePages
+            ? group.items.filter((item) => availablePages.includes(item.page))
+            : group.items;
+          if (items.length === 0) return null;
           const isOpen = effectiveOpen[group.id];
           return (
             <div key={group.id} className="pb-1">
@@ -125,7 +130,7 @@ export default function Sidebar({ currentPage, onNavigate }: SidebarProps) {
               </Button>
               {isOpen && (
                 <div className="mt-0.5 space-y-0.5">
-                  {group.items.map((item) => (
+                  {items.map((item) => (
                     <Button
                       key={item.page}
                       type="button"

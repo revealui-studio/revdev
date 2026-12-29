@@ -14,6 +14,7 @@ import InferencePanel from './components/inference/InferencePanel';
 import InfrastructurePanel from './components/infrastructure/InfrastructurePanel';
 import IntentScreen from './components/intent/IntentScreen';
 import AppShell from './components/layout/AppShell';
+import { getAvailablePages, UnavailablePage } from './components/layout/page-availability';
 import SettingsPanel from './components/settings/SettingsPanel';
 import SetupPage from './components/setup/SetupPage';
 import SetupWizard from './components/setup/SetupWizard';
@@ -164,6 +165,8 @@ function MainApp() {
     );
   }
 
+  const availablePages = getAvailablePages(config.intent, config.setupComplete);
+
   if (config.intent === 'develop' && !config.setupComplete) {
     return (
       <>
@@ -171,6 +174,7 @@ function MainApp() {
           currentPage={page}
           onNavigate={setPage}
           padless={page === 'git' || page === 'editor'}
+          availablePages={availablePages}
         >
           {page === 'dashboard' ? <Dashboard /> : null}
           {page === 'fleet' ? <FleetMapPanel /> : null}
@@ -195,6 +199,9 @@ function MainApp() {
           {page === 'agent' ? <AgentPanel /> : null}
           {page === 'setup' ? <SetupPage /> : null}
           {page === 'settings' ? <SettingsPanel /> : null}
+          {!availablePages.includes(page) ? (
+            <UnavailablePage intent={config.intent} onNavigate={setPage} />
+          ) : null}
         </AppShell>
         {!wizardDismissed && (
           <SetupWizard
@@ -211,17 +218,25 @@ function MainApp() {
   // Setup complete — deploy intent shows deploy dashboard
   if (config.intent === 'deploy') {
     return (
-      <AppShell currentPage={page} onNavigate={setPage}>
+      <AppShell currentPage={page} onNavigate={setPage} availablePages={availablePages}>
         {page === 'dashboard' ? <DeployDashboard /> : null}
         {page === 'setup' ? <SetupPage /> : null}
         {page === 'settings' ? <SettingsPanel /> : null}
+        {!availablePages.includes(page) ? (
+          <UnavailablePage intent={config.intent} onNavigate={setPage} />
+        ) : null}
       </AppShell>
     );
   }
 
   // Setup complete — develop intent shows full experience
   return (
-    <AppShell currentPage={page} onNavigate={setPage} padless={page === 'git' || page === 'editor'}>
+    <AppShell
+      currentPage={page}
+      onNavigate={setPage}
+      padless={page === 'git' || page === 'editor'}
+      availablePages={availablePages}
+    >
       {page === 'dashboard' ? <Dashboard /> : null}
       {page === 'fleet' ? <FleetMapPanel /> : null}
       {page === 'gallery' ? <TileGallery /> : null}
@@ -246,6 +261,9 @@ function MainApp() {
       {page === 'inference' ? <InferencePanel /> : null}
       {page === 'setup' ? <SetupPage /> : null}
       {page === 'settings' ? <SettingsPanel /> : null}
+      {!availablePages.includes(page) ? (
+        <UnavailablePage intent={config.intent} onNavigate={setPage} />
+      ) : null}
     </AppShell>
   );
 }

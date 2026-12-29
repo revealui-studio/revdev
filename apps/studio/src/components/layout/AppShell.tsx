@@ -13,9 +13,16 @@ interface AppShellProps {
   children: ReactNode;
   /** Removes padding and switches to overflow-hidden for full-bleed panels */
   padless?: boolean;
+  availablePages?: readonly Page[];
 }
 
-export default function AppShell({ currentPage, onNavigate, children, padless }: AppShellProps) {
+export default function AppShell({
+  currentPage,
+  onNavigate,
+  children,
+  padless,
+  availablePages,
+}: AppShellProps) {
   const status = useStatus();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -29,7 +36,11 @@ export default function AppShell({ currentPage, onNavigate, children, padless }:
       <div className="flex h-screen w-full overflow-hidden">
         {/* Desktop sidebar: always visible, in normal flex flow */}
         <div className="hidden shrink-0 md:block">
-          <Sidebar currentPage={currentPage} onNavigate={handleNavigate} />
+          <Sidebar
+            currentPage={currentPage}
+            onNavigate={handleNavigate}
+            availablePages={availablePages}
+          />
         </div>
 
         {/* Mobile sidebar: overlay + slide-in, only rendered when open */}
@@ -43,7 +54,11 @@ export default function AppShell({ currentPage, onNavigate, children, padless }:
               aria-label="Close sidebar"
             />
             <div className="fixed inset-y-0 left-0 z-40 md:hidden">
-              <Sidebar currentPage={currentPage} onNavigate={handleNavigate} />
+              <Sidebar
+                currentPage={currentPage}
+                onNavigate={handleNavigate}
+                availablePages={availablePages}
+              />
             </div>
           </>
         )}
